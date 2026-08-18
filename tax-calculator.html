@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة ضريبة القيمة المضافة | لوحة الحاسبات</title>
+<meta name="description" content="أضف أو استخرج الضريبة من مبلغ معين.">
+<link rel="canonical" href="https://hakimweb2026.github.io/calculator-center/calculators/tax-calculator.html">
+<meta name="keywords" content="حاسبة ضريبة القيمة المضافة, حاسبة حاسبة ضريبة القيمة المضافة, مالية, حاسبة اونلاين, لوحة الحاسبات">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#132420">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لوحة الحاسبات">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة ضريبة القيمة المضافة | لوحة الحاسبات">
+<meta property="og:description" content="أضف أو استخرج الضريبة من مبلغ معين.">
+<meta property="og:url" content="https://hakimweb2026.github.io/calculator-center/calculators/tax-calculator.html">
+<meta property="og:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="حاسبة ضريبة القيمة المضافة | لوحة الحاسبات">
+<meta name="twitter:description" content="أضف أو استخرج الضريبة من مبلغ معين.">
+<meta name="twitter:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "حاسبة ضريبة القيمة المضافة",
+  "description": "أضف أو استخرج الضريبة من مبلغ معين.",
+  "url": "https://hakimweb2026.github.io/calculator-center/calculators/tax-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (متصفح ويب)",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "لوحة الحاسبات",
+    "url": "https://hakimweb2026.github.io/calculator-center/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">Σ</span>
+      <span>لوحة الحاسبات</span>
+    </a>
+    <a class="back-link" href="../index.html">→ رجوع لكل الحاسبات</a>
+  </div>
+</header>
+
+<main>
+  <div class="calc-page-header">
+    <span class="calc-tag finance">مالية</span>
+    <h1>🧾 حاسبة ضريبة القيمة المضافة</h1>
+    <p>أضف أو استخرج الضريبة من مبلغ معين.</p>
+  </div>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false;">
+      <div class="field">
+        <label for="amount">المبلغ</label>
+        <input type="number" id="amount" step="any">
+        
+      </div>
+      <div class="field">
+        <label for="rate">نسبة الضريبة %</label>
+        <input type="number" id="rate" placeholder="مثال: 15" step="any">
+        
+      </div>
+      <div class="field">
+        <label for="mode">نوع العملية</label>
+        <select id="mode">
+          <option value="add">إضافة الضريبة للمبلغ</option>
+          <option value="extract">المبلغ شامل الضريبة بالفعل</option>
+        </select>
+        
+      </div>
+      <button type="button" class="btn" id="calc-btn">احسب</button>
+    </form>
+
+    <div class="result-box" id="result-box">
+      <div class="result-label">النتيجة</div>
+      <div class="result-value" id="result-value">—</div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+  </div>
+
+  
+</main>
+
+<footer class="site-footer">لوحة الحاسبات — 30 حاسبة في مكان واحد</footer>
+
+<script>
+function val(id){ return document.getElementById(id).value; }
+function num(id){ return parseFloat(document.getElementById(id).value); }
+function showResult(main, sub){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = main;
+  document.getElementById('result-sub').innerHTML = sub || '';
+}
+function showError(msg){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = msg;
+  document.getElementById('result-sub').innerHTML = '';
+}
+
+function calculate(){
+  var amount=num('amount'), rate=num('rate'), mode=val('mode');
+  if(isNaN(amount)||isNaN(rate)){ showResult('أدخل القيمتين'); return; }
+  if(mode === 'add'){
+    var tax = amount * (rate/100);
+    showResult((amount+tax).toLocaleString('en-US',{maximumFractionDigits:2}) + ' شامل الضريبة',
+      'قيمة الضريبة: ' + tax.toLocaleString('en-US',{maximumFractionDigits:2}));
+  } else {
+    var base = amount / (1 + rate/100);
+    var tax2 = amount - base;
+    showResult(base.toLocaleString('en-US',{maximumFractionDigits:2}) + ' قبل الضريبة',
+      'قيمة الضريبة المتضمنة: ' + tax2.toLocaleString('en-US',{maximumFractionDigits:2}));
+  }
+}
+
+document.getElementById('calc-btn').addEventListener('click', calculate);
+document.getElementById('calc-form').addEventListener('keyup', function(e){
+  if(e.key === 'Enter') calculate();
+});
+document.getElementById('calc-form').addEventListener('input', function(){
+  try { calculate(true); } catch(e) {}
+});
+</script>
+
+</body>
+</html>

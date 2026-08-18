@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hakimweb2026.github.io/calculator-center/sitemap.xml

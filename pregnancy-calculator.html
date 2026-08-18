@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة موعد الولادة | لوحة الحاسبات</title>
+<meta name="description" content="احسب موعد الولادة المتوقع وعدد أسابيع الحمل من تاريخ آخر دورة شهرية.">
+<link rel="canonical" href="https://hakimweb2026.github.io/calculator-center/calculators/pregnancy-calculator.html">
+<meta name="keywords" content="حاسبة موعد الولادة, حاسبة حاسبة موعد الولادة, صحة ولياقة, حاسبة اونلاين, لوحة الحاسبات">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#132420">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لوحة الحاسبات">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة موعد الولادة | لوحة الحاسبات">
+<meta property="og:description" content="احسب موعد الولادة المتوقع وعدد أسابيع الحمل من تاريخ آخر دورة شهرية.">
+<meta property="og:url" content="https://hakimweb2026.github.io/calculator-center/calculators/pregnancy-calculator.html">
+<meta property="og:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="حاسبة موعد الولادة | لوحة الحاسبات">
+<meta name="twitter:description" content="احسب موعد الولادة المتوقع وعدد أسابيع الحمل من تاريخ آخر دورة شهرية.">
+<meta name="twitter:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "حاسبة موعد الولادة",
+  "description": "احسب موعد الولادة المتوقع وعدد أسابيع الحمل من تاريخ آخر دورة شهرية.",
+  "url": "https://hakimweb2026.github.io/calculator-center/calculators/pregnancy-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (متصفح ويب)",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "لوحة الحاسبات",
+    "url": "https://hakimweb2026.github.io/calculator-center/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">Σ</span>
+      <span>لوحة الحاسبات</span>
+    </a>
+    <a class="back-link" href="../index.html">→ رجوع لكل الحاسبات</a>
+  </div>
+</header>
+
+<main>
+  <div class="calc-page-header">
+    <span class="calc-tag health">صحة ولياقة</span>
+    <h1>🤰 حاسبة موعد الولادة</h1>
+    <p>احسب موعد الولادة المتوقع وعدد أسابيع الحمل من تاريخ آخر دورة شهرية.</p>
+  </div>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false;">
+      <div class="field">
+        <label for="lmp">تاريخ أول يوم لآخر دورة شهرية</label>
+        <input type="date" id="lmp">
+        
+      </div>
+      <button type="button" class="btn" id="calc-btn">احسب</button>
+    </form>
+
+    <div class="result-box" id="result-box">
+      <div class="result-label">النتيجة</div>
+      <div class="result-value" id="result-value">—</div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+  </div>
+
+  
+</main>
+
+<footer class="site-footer">لوحة الحاسبات — 30 حاسبة في مكان واحد</footer>
+
+<script>
+function val(id){ return document.getElementById(id).value; }
+function num(id){ return parseFloat(document.getElementById(id).value); }
+function showResult(main, sub){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = main;
+  document.getElementById('result-sub').innerHTML = sub || '';
+}
+function showError(msg){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = msg;
+  document.getElementById('result-sub').innerHTML = '';
+}
+
+function calculate(){
+  var lmp = val('lmp');
+  if(!lmp){ showResult('أدخل التاريخ'); return; }
+  var lmpDate = new Date(lmp);
+  var due = new Date(lmpDate.getTime() + 280*24*60*60*1000);
+  var today = new Date();
+  var days = Math.floor((today - lmpDate) / (24*60*60*1000));
+  var weeks = Math.floor(days/7), remDays = days%7;
+  showResult(due.toLocaleDateString('ar-EG', {year:'numeric', month:'long', day:'numeric'}),
+    days>=0 && days<=294 ? ('عمر الحمل الحالي تقريباً: ' + weeks + ' أسبوع و' + remDays + ' يوم') : 'موعد الولادة المتوقع (280 يوماً من آخر دورة)');
+}
+
+document.getElementById('calc-btn').addEventListener('click', calculate);
+document.getElementById('calc-form').addEventListener('keyup', function(e){
+  if(e.key === 'Enter') calculate();
+});
+document.getElementById('calc-form').addEventListener('input', function(){
+  try { calculate(true); } catch(e) {}
+});
+</script>
+
+</body>
+</html>

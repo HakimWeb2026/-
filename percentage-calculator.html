@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة النسبة المئوية | لوحة الحاسبات</title>
+<meta name="description" content="احسب النسبة المئوية من عدد، أو نسبة عدد إلى آخر، أو نسبة التغيّر.">
+<link rel="canonical" href="https://hakimweb2026.github.io/calculator-center/calculators/percentage-calculator.html">
+<meta name="keywords" content="حاسبة النسبة المئوية, حاسبة حاسبة النسبة المئوية, رياضيات, حاسبة اونلاين, لوحة الحاسبات">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#132420">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لوحة الحاسبات">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة النسبة المئوية | لوحة الحاسبات">
+<meta property="og:description" content="احسب النسبة المئوية من عدد، أو نسبة عدد إلى آخر، أو نسبة التغيّر.">
+<meta property="og:url" content="https://hakimweb2026.github.io/calculator-center/calculators/percentage-calculator.html">
+<meta property="og:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="حاسبة النسبة المئوية | لوحة الحاسبات">
+<meta name="twitter:description" content="احسب النسبة المئوية من عدد، أو نسبة عدد إلى آخر، أو نسبة التغيّر.">
+<meta name="twitter:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "حاسبة النسبة المئوية",
+  "description": "احسب النسبة المئوية من عدد، أو نسبة عدد إلى آخر، أو نسبة التغيّر.",
+  "url": "https://hakimweb2026.github.io/calculator-center/calculators/percentage-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (متصفح ويب)",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "لوحة الحاسبات",
+    "url": "https://hakimweb2026.github.io/calculator-center/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">Σ</span>
+      <span>لوحة الحاسبات</span>
+    </a>
+    <a class="back-link" href="../index.html">→ رجوع لكل الحاسبات</a>
+  </div>
+</header>
+
+<main>
+  <div class="calc-page-header">
+    <span class="calc-tag math">رياضيات</span>
+    <h1>％ حاسبة النسبة المئوية</h1>
+    <p>احسب النسبة المئوية من عدد، أو نسبة عدد إلى آخر، أو نسبة التغيّر.</p>
+  </div>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false;">
+      <div class="field">
+        <label for="mode">نوع الحساب</label>
+        <select id="mode">
+          <option value="of">كم يساوي X% من عدد؟</option>
+          <option value="share">كم نسبة عدد من عدد آخر؟</option>
+          <option value="change">نسبة التغيّر بين رقمين</option>
+        </select>
+        
+      </div>
+      <div class="field-row">
+      <div class="field">
+        <label for="a">الرقم الأول / النسبة</label>
+        <input type="number" id="a" step="any">
+        
+      </div>
+      <div class="field">
+        <label for="b">الرقم الثاني</label>
+        <input type="number" id="b" step="any">
+        
+      </div>
+      </div>
+      <button type="button" class="btn" id="calc-btn">احسب</button>
+    </form>
+
+    <div class="result-box" id="result-box">
+      <div class="result-label">النتيجة</div>
+      <div class="result-value" id="result-value">—</div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+  </div>
+
+  
+</main>
+
+<footer class="site-footer">لوحة الحاسبات — 30 حاسبة في مكان واحد</footer>
+
+<script>
+function val(id){ return document.getElementById(id).value; }
+function num(id){ return parseFloat(document.getElementById(id).value); }
+function showResult(main, sub){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = main;
+  document.getElementById('result-sub').innerHTML = sub || '';
+}
+function showError(msg){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = msg;
+  document.getElementById('result-sub').innerHTML = '';
+}
+
+function calculate(){
+  var mode = val('mode'), a = num('a'), b = num('b');
+  if(isNaN(a) || isNaN(b)){ showResult('أدخل الرقمين'); return; }
+  if(mode === 'of'){
+    var r = (a/100) * b;
+    showResult(r.toLocaleString('en-US',{maximumFractionDigits:4}), a + '% من ' + b);
+  } else if(mode === 'share'){
+    if(b === 0){ showError('لا يمكن القسمة على صفر'); return; }
+    var r2 = (a/b) * 100;
+    showResult(r2.toFixed(2) + '%', a + ' من ' + b);
+  } else {
+    if(a === 0){ showError('الرقم الأول لا يساوي صفر'); return; }
+    var change = ((b-a)/Math.abs(a)) * 100;
+    showResult((change>=0? '+':'') + change.toFixed(2) + '%', 'من ' + a + ' إلى ' + b);
+  }
+}
+
+document.getElementById('calc-btn').addEventListener('click', calculate);
+document.getElementById('calc-form').addEventListener('keyup', function(e){
+  if(e.key === 'Enter') calculate();
+});
+document.getElementById('calc-form').addEventListener('input', function(){
+  try { calculate(true); } catch(e) {}
+});
+</script>
+
+</body>
+</html>

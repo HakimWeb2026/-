@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة العد التنازلي | لوحة الحاسبات</title>
+<meta name="description" content="احسب الوقت المتبقي حتى تاريخ ووقت معيّن في المستقبل.">
+<link rel="canonical" href="https://hakimweb2026.github.io/calculator-center/calculators/countdown-calculator.html">
+<meta name="keywords" content="حاسبة العد التنازلي, حاسبة حاسبة العد التنازلي, تاريخ ووقت, حاسبة اونلاين, لوحة الحاسبات">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#132420">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لوحة الحاسبات">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة العد التنازلي | لوحة الحاسبات">
+<meta property="og:description" content="احسب الوقت المتبقي حتى تاريخ ووقت معيّن في المستقبل.">
+<meta property="og:url" content="https://hakimweb2026.github.io/calculator-center/calculators/countdown-calculator.html">
+<meta property="og:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="حاسبة العد التنازلي | لوحة الحاسبات">
+<meta name="twitter:description" content="احسب الوقت المتبقي حتى تاريخ ووقت معيّن في المستقبل.">
+<meta name="twitter:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "حاسبة العد التنازلي",
+  "description": "احسب الوقت المتبقي حتى تاريخ ووقت معيّن في المستقبل.",
+  "url": "https://hakimweb2026.github.io/calculator-center/calculators/countdown-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (متصفح ويب)",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "لوحة الحاسبات",
+    "url": "https://hakimweb2026.github.io/calculator-center/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">Σ</span>
+      <span>لوحة الحاسبات</span>
+    </a>
+    <a class="back-link" href="../index.html">→ رجوع لكل الحاسبات</a>
+  </div>
+</header>
+
+<main>
+  <div class="calc-page-header">
+    <span class="calc-tag date">تاريخ ووقت</span>
+    <h1>⏳ حاسبة العد التنازلي</h1>
+    <p>احسب الوقت المتبقي حتى تاريخ ووقت معيّن في المستقبل.</p>
+  </div>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false;">
+      <div class="field">
+        <label for="target">التاريخ والوقت المستهدف</label>
+        <input type="datetime-local" id="target">
+        
+      </div>
+      <button type="button" class="btn" id="calc-btn">احسب</button>
+    </form>
+
+    <div class="result-box" id="result-box">
+      <div class="result-label">النتيجة</div>
+      <div class="result-value" id="result-value">—</div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+  </div>
+
+  
+</main>
+
+<footer class="site-footer">لوحة الحاسبات — 30 حاسبة في مكان واحد</footer>
+
+<script>
+function val(id){ return document.getElementById(id).value; }
+function num(id){ return parseFloat(document.getElementById(id).value); }
+function showResult(main, sub){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = main;
+  document.getElementById('result-sub').innerHTML = sub || '';
+}
+function showError(msg){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = msg;
+  document.getElementById('result-sub').innerHTML = '';
+}
+
+function calculate(){
+  var target = val('target');
+  if(!target){ showResult('اختر التاريخ والوقت'); return; }
+  var diff = new Date(target) - new Date();
+  if(diff <= 0){ showError('هذا الموعد قد مضى بالفعل'); return; }
+  var days = Math.floor(diff/(24*60*60*1000));
+  var hours = Math.floor((diff/(60*60*1000)) % 24);
+  var mins = Math.floor((diff/(60*1000)) % 60);
+  showResult(days + ' يوم و' + hours + ' ساعة و' + mins + ' دقيقة', 'الوقت المتبقي حتى الموعد المحدد');
+}
+
+document.getElementById('calc-btn').addEventListener('click', calculate);
+document.getElementById('calc-form').addEventListener('keyup', function(e){
+  if(e.key === 'Enter') calculate();
+});
+document.getElementById('calc-form').addEventListener('input', function(){
+  try { calculate(true); } catch(e) {}
+});
+</script>
+
+</body>
+</html>

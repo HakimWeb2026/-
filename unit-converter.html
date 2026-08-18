@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محول الوحدات | لوحة الحاسبات</title>
+<meta name="description" content="حوّل بين وحدات الطول أو الوزن أو درجة الحرارة بسهولة.">
+<link rel="canonical" href="https://hakimweb2026.github.io/calculator-center/calculators/unit-converter.html">
+<meta name="keywords" content="محول الوحدات, حاسبة محول الوحدات, تحويل الوحدات, حاسبة اونلاين, لوحة الحاسبات">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#132420">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لوحة الحاسبات">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="محول الوحدات | لوحة الحاسبات">
+<meta property="og:description" content="حوّل بين وحدات الطول أو الوزن أو درجة الحرارة بسهولة.">
+<meta property="og:url" content="https://hakimweb2026.github.io/calculator-center/calculators/unit-converter.html">
+<meta property="og:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="محول الوحدات | لوحة الحاسبات">
+<meta name="twitter:description" content="حوّل بين وحدات الطول أو الوزن أو درجة الحرارة بسهولة.">
+<meta name="twitter:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "محول الوحدات",
+  "description": "حوّل بين وحدات الطول أو الوزن أو درجة الحرارة بسهولة.",
+  "url": "https://hakimweb2026.github.io/calculator-center/calculators/unit-converter.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (متصفح ويب)",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "لوحة الحاسبات",
+    "url": "https://hakimweb2026.github.io/calculator-center/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">Σ</span>
+      <span>لوحة الحاسبات</span>
+    </a>
+    <a class="back-link" href="../index.html">→ رجوع لكل الحاسبات</a>
+  </div>
+</header>
+
+<main>
+  <div class="calc-page-header">
+    <span class="calc-tag convert">تحويل الوحدات</span>
+    <h1>🔁 محول الوحدات</h1>
+    <p>حوّل بين وحدات الطول أو الوزن أو درجة الحرارة بسهولة.</p>
+  </div>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false;">
+      <div class="field">
+        <label for="cat">نوع الوحدة</label>
+        <select id="cat">
+          <option value="length">الطول</option>
+          <option value="weight">الوزن</option>
+          <option value="temp">درجة الحرارة</option>
+        </select>
+        
+      </div>
+      <div class="field">
+        <label for="value">القيمة</label>
+        <input type="number" id="value" step="any">
+        
+      </div>
+      <div class="field-row">
+      <div class="field">
+        <label for="from">من</label>
+        <select id="from">
+          <option value="m">متر</option>
+          <option value="km">كيلومتر</option>
+          <option value="cm">سنتيمتر</option>
+          <option value="mm">مليمتر</option>
+          <option value="mile">ميل</option>
+          <option value="yard">ياردة</option>
+          <option value="foot">قدم</option>
+          <option value="inch">بوصة</option>
+        </select>
+        
+      </div>
+      <div class="field">
+        <label for="to">إلى</label>
+        <select id="to">
+          <option value="m">متر</option>
+          <option value="km">كيلومتر</option>
+          <option value="cm">سنتيمتر</option>
+          <option value="mm">مليمتر</option>
+          <option value="mile">ميل</option>
+          <option value="yard">ياردة</option>
+          <option value="foot">قدم</option>
+          <option value="inch">بوصة</option>
+        </select>
+        
+      </div>
+      </div>
+      <button type="button" class="btn" id="calc-btn">احسب</button>
+    </form>
+
+    <div class="result-box" id="result-box">
+      <div class="result-label">النتيجة</div>
+      <div class="result-value" id="result-value">—</div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+  </div>
+
+  
+</main>
+
+<footer class="site-footer">لوحة الحاسبات — 30 حاسبة في مكان واحد</footer>
+
+<script>
+function val(id){ return document.getElementById(id).value; }
+function num(id){ return parseFloat(document.getElementById(id).value); }
+function showResult(main, sub){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = main;
+  document.getElementById('result-sub').innerHTML = sub || '';
+}
+function showError(msg){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = msg;
+  document.getElementById('result-sub').innerHTML = '';
+}
+
+var lengthFactors = {m:1, km:1000, cm:0.01, mm:0.001, mile:1609.344, yard:0.9144, foot:0.3048, inch:0.0254};
+var weightFactors = {kg:1, g:0.001, mg:0.000001, lb:0.453592, oz:0.0283495, ton:1000};
+var lengthOptions = [['m','متر'],['km','كيلومتر'],['cm','سنتيمتر'],['mm','مليمتر'],['mile','ميل'],['yard','ياردة'],['foot','قدم'],['inch','بوصة']];
+var weightOptions = [['kg','كيلوغرام'],['g','غرام'],['mg','مليغرام'],['lb','رطل'],['oz','أونصة'],['ton','طن']];
+
+function rebuildUnitOptions(){
+  var cat = val('cat');
+  var from = document.getElementById('from'), to = document.getElementById('to');
+  var opts = cat === 'length' ? lengthOptions : cat === 'weight' ? weightOptions : [['c','مئوية'],['f','فهرنهايت'],['k','كلفن']];
+  [from, to].forEach(function(sel){
+    sel.innerHTML = '';
+    opts.forEach(function(o){
+      var el = document.createElement('option'); el.value = o[0]; el.textContent = o[1]; sel.appendChild(el);
+    });
+  });
+}
+document.getElementById('cat').addEventListener('change', function(){ rebuildUnitOptions(); calculate(); });
+rebuildUnitOptions();
+
+function toCelsius(v, u){ if(u==='c') return v; if(u==='f') return (v-32)*5/9; return v-273.15; }
+function fromCelsius(c, u){ if(u==='c') return c; if(u==='f') return c*9/5+32; return c+273.15; }
+
+function calculate(){
+  var cat = val('cat'), value = num('value'), from = val('from'), to = val('to');
+  if(isNaN(value)){ showResult('أدخل القيمة'); return; }
+  var result;
+  if(cat === 'length'){ result = value * lengthFactors[from] / lengthFactors[to]; }
+  else if(cat === 'weight'){ result = value * weightFactors[from] / weightFactors[to]; }
+  else { result = fromCelsius(toCelsius(value, from), to); }
+  showResult(result.toLocaleString('en-US',{maximumFractionDigits:5}), value + ' ' + from + ' = ' + result.toFixed(4) + ' ' + to);
+}
+
+document.getElementById('calc-btn').addEventListener('click', calculate);
+document.getElementById('calc-form').addEventListener('keyup', function(e){
+  if(e.key === 'Enter') calculate();
+});
+document.getElementById('calc-form').addEventListener('input', function(){
+  try { calculate(true); } catch(e) {}
+});
+</script>
+
+</body>
+</html>

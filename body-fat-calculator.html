@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة نسبة الدهون بالجسم | لوحة الحاسبات</title>
+<meta name="description" content="تقدير نسبة الدهون باستخدام طريقة البحرية الأمريكية (قياسات محيط الجسم).">
+<link rel="canonical" href="https://hakimweb2026.github.io/calculator-center/calculators/body-fat-calculator.html">
+<meta name="keywords" content="حاسبة نسبة الدهون بالجسم, حاسبة حاسبة نسبة الدهون بالجسم, صحة ولياقة, حاسبة اونلاين, لوحة الحاسبات">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#132420">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="لوحة الحاسبات">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة نسبة الدهون بالجسم | لوحة الحاسبات">
+<meta property="og:description" content="تقدير نسبة الدهون باستخدام طريقة البحرية الأمريكية (قياسات محيط الجسم).">
+<meta property="og:url" content="https://hakimweb2026.github.io/calculator-center/calculators/body-fat-calculator.html">
+<meta property="og:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="حاسبة نسبة الدهون بالجسم | لوحة الحاسبات">
+<meta name="twitter:description" content="تقدير نسبة الدهون باستخدام طريقة البحرية الأمريكية (قياسات محيط الجسم).">
+<meta name="twitter:image" content="https://hakimweb2026.github.io/calculator-center/icon-512.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "حاسبة نسبة الدهون بالجسم",
+  "description": "تقدير نسبة الدهون باستخدام طريقة البحرية الأمريكية (قياسات محيط الجسم).",
+  "url": "https://hakimweb2026.github.io/calculator-center/calculators/body-fat-calculator.html",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (متصفح ويب)",
+  "inLanguage": "ar",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "لوحة الحاسبات",
+    "url": "https://hakimweb2026.github.io/calculator-center/"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<link rel="stylesheet" href="../shared/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">Σ</span>
+      <span>لوحة الحاسبات</span>
+    </a>
+    <a class="back-link" href="../index.html">→ رجوع لكل الحاسبات</a>
+  </div>
+</header>
+
+<main>
+  <div class="calc-page-header">
+    <span class="calc-tag health">صحة ولياقة</span>
+    <h1>📏 حاسبة نسبة الدهون بالجسم</h1>
+    <p>تقدير نسبة الدهون باستخدام طريقة البحرية الأمريكية (قياسات محيط الجسم).</p>
+  </div>
+
+  <div class="calc-card">
+    <form id="calc-form" onsubmit="return false;">
+      <div class="field-row">
+      <div class="field">
+        <label for="gender">الجنس</label>
+        <select id="gender">
+          <option value="male">ذكر</option>
+          <option value="female">أنثى</option>
+        </select>
+        
+      </div>
+      <div class="field">
+        <label for="height">الطول (سم)</label>
+        <input type="number" id="height" step="any">
+        
+      </div>
+      </div>
+      <div class="field-row">
+      <div class="field">
+        <label for="neck">محيط الرقبة (سم)</label>
+        <input type="number" id="neck" step="any">
+        
+      </div>
+      <div class="field">
+        <label for="waist">محيط الخصر (سم)</label>
+        <input type="number" id="waist" step="any">
+        
+      </div>
+      </div>
+      <div class="field">
+        <label for="hip">محيط الورك (سم) — للإناث فقط</label>
+        <input type="number" id="hip" step="any">
+        <div class="hint">اتركه فارغاً إذا كنت ذكراً</div>
+      </div>
+      <button type="button" class="btn" id="calc-btn">احسب</button>
+    </form>
+
+    <div class="result-box" id="result-box">
+      <div class="result-label">النتيجة</div>
+      <div class="result-value" id="result-value">—</div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+  </div>
+
+  
+</main>
+
+<footer class="site-footer">لوحة الحاسبات — 30 حاسبة في مكان واحد</footer>
+
+<script>
+function val(id){ return document.getElementById(id).value; }
+function num(id){ return parseFloat(document.getElementById(id).value); }
+function showResult(main, sub){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = main;
+  document.getElementById('result-sub').innerHTML = sub || '';
+}
+function showError(msg){
+  var box = document.getElementById('result-box');
+  box.classList.add('show');
+  document.getElementById('result-value').innerHTML = msg;
+  document.getElementById('result-sub').innerHTML = '';
+}
+
+function calculate(){
+  var gender=val('gender'), height=num('height'), neck=num('neck'), waist=num('waist'), hip=num('hip');
+  if([height,neck,waist].some(isNaN)){ showResult('أدخل القياسات المطلوبة'); return; }
+  var bf;
+  if(gender === 'male'){
+    bf = 495/(1.0324 - 0.19077*Math.log10(waist-neck) + 0.15456*Math.log10(height)) - 450;
+  } else {
+    if(isNaN(hip)){ showError('محيط الورك مطلوب للإناث'); return; }
+    bf = 495/(1.29579 - 0.35004*Math.log10(waist+hip-neck) + 0.22100*Math.log10(height)) - 450;
+  }
+  if(!isFinite(bf) || isNaN(bf)){ showError('تحقق من القياسات المدخلة'); return; }
+  showResult(bf.toFixed(1) + ' %', 'نسبة الدهون التقريبية بطريقة البحرية الأمريكية');
+}
+
+document.getElementById('calc-btn').addEventListener('click', calculate);
+document.getElementById('calc-form').addEventListener('keyup', function(e){
+  if(e.key === 'Enter') calculate();
+});
+document.getElementById('calc-form').addEventListener('input', function(){
+  try { calculate(true); } catch(e) {}
+});
+</script>
+
+</body>
+</html>
